@@ -1,0 +1,12 @@
+<h1>Posts</h1>
+
+<%= link_to 'New Post', new_post_path, class: 'button' %>
+
+<ul>
+  <% @posts.each do |post| %>
+    <li>
+      <h3><%= link_to post.title, post_path(post) %></h3>
+      <p><%= truncate(post.body, length: 160) %></p>
+    </li>
+  <% end %>
+</ul>
